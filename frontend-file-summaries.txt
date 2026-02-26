@@ -1,0 +1,13 @@
+{
+  "frontend/src/index.css": "Global styles implementing a futuristic dark tech theme with OKLCH color tokens, Space Grotesk and JetBrains Mono fonts, grid background pattern, neon glow utilities, answer button states, and fade-slide animations.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Space Grotesk/JetBrains Mono font families, neon color tokens (cyan, green, purple), neon box-shadow utilities, and custom keyframe animations for quiz transitions.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching all questions and questions by difficulty from the backend actor, with proper enabled conditions and stale time.",
+  "frontend/src/hooks/useQuizSession.ts": "Custom hook managing the full quiz session state machine (start/quiz/results phases), answer selection, feedback display, score tracking, and quiz reset logic.",
+  "frontend/src/components/QuizCard.tsx": "Reusable glassmorphism card component with optional neon glow variants (cyan/green) for consistent tech-themed layout across all quiz screens.",
+  "frontend/src/components/AnswerExplanation.tsx": "Animated explanation component shown after answering, with a static lookup map of AI topic explanations keyed by question text keywords.",
+  "frontend/src/components/QuizStartScreen.tsx": "Start screen with hero banner, logo, topic badges, stats row, difficulty selector, question count picker, and availability info before launching the quiz.",
+  "frontend/src/components/QuizQuestion.tsx": "Single-question quiz view with animated transitions, progress bar, difficulty badge, labeled answer buttons with correct/incorrect highlighting, explanation reveal, and Next button.",
+  "frontend/src/components/QuizResults.tsx": "Results screen with animated SVG circular progress, pass/fail badge, score stats, retake button, and per-question breakdown with color-coded correct/incorrect answers.",
+  "frontend/src/App.tsx": "Root app component orchestrating the three quiz phases (start/quiz/results), connecting backend data via React Query, and rendering header and footer with attribution.",
+  "frontend/src/lib/utils.ts": "Utility file exporting the `cn` helper function for merging Tailwind class names using clsx and tailwind-merge."
+}

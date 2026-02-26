@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Motoko actor defining a Question type with difficulty levels, initializing 5 hardcoded AI-topic questions, and exposing query methods to fetch questions by ID, difficulty, or all at once.",
+  "feature_evidence.json": "Feature evidence report mapping implemented quiz features (session flow, results screen, inline feedback, visual design) to their corresponding source files, components, and test IDs.",
+  "frontend-file-summaries.txt": "JSON document containing one-sentence summaries of each frontend source file, serving as a reference index for the project's frontend architecture.",
+  "frontend/index.css": "Tailwind base stylesheet defining OKLCH-based CSS custom properties for light and dark color themes including background, foreground, chart, and sidebar tokens.",
+  "frontend/index.html": "Minimal HTML entry point that mounts the React app into a root div and loads the main TypeScript module.",
+  "frontend/src/App.tsx": "Root React component that manages the three quiz phases (start, quiz, results) by composing QuizStartScreen, QuizQuestion, and QuizResults with data from React Query and the useQuizSession hook, plus a persistent header and footer.",
+  "frontend/src/components/AnswerExplanation.tsx": "Component that displays a one-sentence explanation after an answer is selected, using a static keyword-keyed lookup map covering a wide range of AI topics.",
+  "frontend/src/components/QuizCard.tsx": "Reusable card wrapper component applying glassmorphism styling with optional cyan or green neon glow variants.",
+  "frontend/src/components/QuizQuestion.tsx": "Renders a single quiz question with answer options, progress bar, difficulty badge, and feedback highlighting for correct/incorrect answers.",
+  "frontend/src/components/QuizResults.tsx": "Displays the quiz results screen with a circular score indicator, pass/fail badge, score message, and a per-question answer review list.",
+  "frontend/src/components/QuizStartScreen.tsx": "Renders the quiz start screen with a hero banner, difficulty selector, question count picker, and topic badges before launching a quiz session.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches an ICP backend actor (authenticated or anonymous) using React Query, invalidating dependent queries when the identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an Internet Identity authentication context and hook, managing AuthClient creation, login, logout, and identity persistence across page reloads.",
+  "frontend/src/hooks/useQueries.ts": "Exports React Query hooks for fetching all questions or questions filtered by difficulty from the ICP backend actor.",
+  "frontend/src/hooks/useQuizSession.ts": "Manages quiz session state including phase transitions (start/quiz/results), question shuffling/filtering, answer selection, feedback display, and scoring.",
+  "frontend/src/index.css": "Global CSS file that defines a dark futuristic theme using OKLCH color variables, imports Space Grotesk and JetBrains Mono fonts, and provides utility classes for neon glows, glass cards, answer button states, and question transition animations.",
+  "frontend/src/lib/utils.ts": "Exports a single `cn` utility function that merges Tailwind CSS class names using clsx and tailwind-merge.",
+  "frontend/src/main.tsx": "React app entry point that wraps the App component with QueryClientProvider and InternetIdentityProvider before mounting to the DOM.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration that extends the theme with OKLCH-based design tokens (colors, shadows, border radius), custom fonts (Space Grotesk, JetBrains Mono), and registers typography, container-queries, and animate plugins.",
+  "project_state.json": "Project state manifest tracking the app's version, architectural notes, existing implemented features (quiz flow, results screen, inline feedback, futuristic design), and pending feature requests (AI question generation, backend integration, etc.)."
+}

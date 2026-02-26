@@ -1,0 +1,68 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T04:52:58.013Z",
+  "summary": "The diff implements a largely complete AI Quiz Generator. Frontend components, hooks, and styling are well-implemented for REQ-2 through REQ-5. However, the Motoko backend only contains 5 questions (not the required 30+) and is missing the update function to submit answers and receive a score. The backend also lacks a randomized-N-questions query endpoint. The explanation feature in REQ-4 uses a static keyword-lookup map rather than per-question data from the backend, but this still satisfies the AC. Overall the implementation is strong on the frontend but has significant backend gaps.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "At least 30 questions are pre-loaded in the question bank covering diverse basic AI topics.",
+      "reason": "The backend/main.mo only defines 5 questions in the initialQuestions array, far short of the required 30.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Backend exposes a query to fetch a randomized set of N questions from the bank.",
+      "reason": "The backend exposes getAllQuestions and getQuestionsByDifficulty, but no function to fetch a randomized subset of N questions. Randomization is handled client-side in useQuizSession.ts instead.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQuizSession.ts"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Backend exposes an update function to submit answers and receive a score.",
+      "reason": "No update function for submitting answers and receiving a score is present in backend/main.mo. Scoring is computed entirely client-side.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQuizSession.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity / authentication provider integration",
+      "reason": "The build request explicitly states user authentication is not required. The implementation includes InternetIdentityProvider, useInternetIdentity hook, and AuthClient integration.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.88,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AnswerExplanation.tsx",
+    "frontend/src/components/QuizCard.tsx",
+    "frontend/src/components/QuizQuestion.tsx",
+    "frontend/src/components/QuizResults.tsx",
+    "frontend/src/components/QuizStartScreen.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useQuizSession.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

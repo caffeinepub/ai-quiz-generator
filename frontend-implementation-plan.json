@@ -1,0 +1,132 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "AI Quiz Generator for Tech Students - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build quiz session flow with start screen for difficulty/count selection and one-question-at-a-time quiz view with progress tracking",
+      "acceptanceCriteria": [
+        "Start screen shows difficulty filter and question count selector.",
+        "Quiz displays one question at a time with four labelled answer buttons.",
+        "Selected answer is visually highlighted before moving to the next question.",
+        "Progress indicator shows current question number and total count.",
+        "User cannot skip a question without selecting an answer."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/QuizStartScreen.tsx",
+          "operation": "create",
+          "description": "Create the quiz start screen component allowing users to select difficulty level (All/Easy/Medium/Hard) and number of questions (5, 10, 15). Include dropdowns or radio buttons for both selections and a 'Start Quiz' button that triggers quiz initialization."
+        },
+        {
+          "path": "frontend/src/components/QuizQuestion.tsx",
+          "operation": "create",
+          "description": "Create the quiz question component displaying one question at a time with four labelled answer buttons (A-D), progress indicator showing current question number and total count, and a 'Next' button that is disabled until an answer is selected. Highlight the selected answer visually before proceeding."
+        },
+        {
+          "path": "frontend/src/hooks/useQuizSession.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage quiz session state including: fetching questions from backend based on difficulty and count filters, tracking current question index, storing user answers, managing quiz progression, and preparing score submission data. Use the backend interface methods (getQuestionsByDifficulty or getAllQuestions) to fetch appropriate questions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the QuizStartScreen and QuizQuestion components into the app routing/state flow. Add state management to toggle between start screen, active quiz, and results screens based on quiz session progress."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Display results summary screen with score, percentage, pass/fail badge, per-question breakdown, and retake button",
+      "acceptanceCriteria": [
+        "Results screen shows score as X/N and as a percentage.",
+        "A visual pass/fail indicator is shown (e.g., ≥60% = pass).",
+        "Each question in the breakdown highlights the correct answer in green and an incorrect user selection in red.",
+        "'Retake Quiz' button resets the session and returns to the start screen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/QuizResults.tsx",
+          "operation": "create",
+          "description": "Create the results summary component displaying total score (X/N format and percentage), pass/fail badge (≥60% threshold), per-question breakdown with correct answers highlighted in green and incorrect user selections in red, and a 'Retake Quiz' button that resets session state and returns to the start screen."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the QuizResults component into the app flow. Ensure it is shown after all questions are answered and the quiz session completes. Pass score data and user answers to the results component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Show inline feedback after each answer with correct/incorrect highlighting, correct answer reveal, and brief explanation",
+      "acceptanceCriteria": [
+        "Correct answer button turns green on selection.",
+        "Incorrect selection turns red and the correct answer is highlighted green.",
+        "A short explanation text appears below the options after answering.",
+        "'Next' button becomes active only after an answer is selected."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/QuizQuestion.tsx",
+          "operation": "modify",
+          "description": "Add inline feedback logic: when user selects an answer, immediately highlight it green if correct or red if incorrect, reveal the correct answer in green if user was wrong, display a brief one-sentence explanation below the options, and enable the 'Next' button only after selection is made."
+        },
+        {
+          "path": "frontend/src/components/AnswerExplanation.tsx",
+          "operation": "create",
+          "description": "Create a component to display the explanation text for each question after the user answers. This component receives the explanation string and renders it with appropriate styling beneath the answer options."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply futuristic tech-themed visual design with dark background, neon accents, modern typography, grid pattern, animations, and card-based layout",
+      "acceptanceCriteria": [
+        "All screens use the same dark-themed color palette with consistent neon accents.",
+        "Typography is readable and matches the tech/AI aesthetic.",
+        "Question cards have clear visual separation and hover/active states on answer buttons.",
+        "Transitions between questions are smooth (e.g., fade or slide animation).",
+        "The app looks polished and professional on desktop and mobile screen sizes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to implement the futuristic tech theme: dark background (#0a0a0f or similar), neon cyan/green accent colors, monospace or modern sans-serif font families (e.g., 'Roboto Mono', 'Inter'), subtle grid or circuit-board pattern background using CSS gradients or repeating patterns, and responsive typography scales."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors for neon accents (cyan, green), dark background shades, and custom font families. Add animation utilities for smooth question transitions (fade, slide) and button hover/active states."
+        },
+        {
+          "path": "frontend/src/components/QuizCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable card component with tech-themed styling including borders with neon glow effects, dark background with subtle transparency, padding, and responsive layout. Use this card for question display and results summary."
+        },
+        {
+          "path": "frontend/src/components/QuizQuestion.tsx",
+          "operation": "modify",
+          "description": "Apply card-based layout using QuizCard component, add hover and active states to answer buttons with neon accent colors, and implement smooth transitions (fade or slide) when moving to the next question using CSS transitions or React animation libraries."
+        },
+        {
+          "path": "frontend/public/assets/generated/quiz-hero-banner.dim_1200x300.png",
+          "operation": "create",
+          "description": "Wire the generated futuristic circuit-board banner image (frontend/public/assets/generated/quiz-hero-banner.dim_1200x300.png) into the QuizStartScreen component as a hero banner at the top of the start screen."
+        },
+        {
+          "path": "frontend/public/assets/generated/ai-quiz-logo.dim_256x256.png",
+          "operation": "create",
+          "description": "Wire the generated brain-chip hybrid logo image (frontend/public/assets/generated/ai-quiz-logo.dim_256x256.png) into the app header or QuizStartScreen as a branding element displayed prominently."
+        },
+        {
+          "path": "frontend/src/components/QuizStartScreen.tsx",
+          "operation": "modify",
+          "description": "Integrate the generated hero banner image (frontend/public/assets/generated/quiz-hero-banner.dim_1200x300.png) and logo image (frontend/public/assets/generated/ai-quiz-logo.dim_256x256.png) into the start screen layout for consistent branding and visual appeal."
+        }
+      ]
+    }
+  ]
+}

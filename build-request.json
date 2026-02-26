@@ -1,0 +1,121 @@
+{
+  "kind": "build_request",
+  "title": "AI Quiz Generator for Tech Students",
+  "projectName": "AI Quiz Generator",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend actor in Motoko that stores a curated bank of multiple-choice quiz questions covering basic AI topics (e.g., machine learning, neural networks, supervised/unsupervised learning, natural language processing, computer vision, AI history, ethics). Each question must have: a unique ID, question text, four answer options (A–D), the correct answer key, and a difficulty level (easy/medium/hard).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a AI Quiz Genrater for tech students on basic topic of Ai"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 30 questions are pre-loaded in the question bank covering diverse basic AI topics.",
+        "Each question has exactly 4 answer choices, one correct answer, and a difficulty field.",
+        "Backend exposes a query to fetch a randomized set of N questions (e.g., 10) from the bank.",
+        "Backend exposes an update function to submit answers and receive a score."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a quiz session flow on the frontend: a start screen where the user selects difficulty (All / Easy / Medium / Hard) and number of questions (5, 10, 15), followed by a one-question-at-a-time quiz view with answer selection, a 'Next' button, and a progress indicator (e.g., Question 3 of 10).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a AI Quiz Genrater for tech students on basic topic of Ai"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Start screen shows difficulty filter and question count selector.",
+        "Quiz displays one question at a time with four labelled answer buttons.",
+        "Selected answer is visually highlighted before moving to the next question.",
+        "Progress indicator shows current question number and total count.",
+        "User cannot skip a question without selecting an answer."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "After the user answers all questions, display a results summary screen showing: total score (e.g., 7/10), percentage, a pass/fail badge, per-question breakdown with the user's answer vs. the correct answer, and a 'Retake Quiz' button to restart.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Score tracking and results summary after quiz completion"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Results screen shows score as X/N and as a percentage.",
+        "A visual pass/fail indicator is shown (e.g., ≥60% = pass).",
+        "Each question in the breakdown highlights the correct answer in green and an incorrect user selection in red.",
+        "'Retake Quiz' button resets the session and returns to the start screen."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Immediately after the user selects an answer for each question, show inline feedback: highlight the selected option as correct (green) or incorrect (red), reveal the correct answer if the user was wrong, and show a brief one-sentence explanation for the correct answer.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Display multiple choice or Q&A format questions with answers"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Correct answer button turns green on selection.",
+        "Incorrect selection turns red and the correct answer is highlighted green.",
+        "A short explanation text appears below the options after answering.",
+        "'Next' button becomes active only after an answer is selected."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a cohesive futuristic tech-themed visual design across the entire app: dark background with neon accent colors (e.g., cyan or green), monospace or modern sans-serif typography, subtle grid or circuit-board pattern background, animated question transitions, and card-based layout for questions and results.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens use the same dark-themed color palette with consistent neon accents.",
+        "Typography is readable and matches the tech/AI aesthetic.",
+        "Question cards have clear visual separation and hover/active states on answer buttons.",
+        "Transitions between questions are smooth (e.g., fade or slide animation).",
+        "The app looks polished and professional on desktop and mobile screen sizes."
+      ]
+    }
+  ],
+  "constraints": [
+    "All quiz question data must be stored and served from the Motoko backend actor — no external APIs or AI services.",
+    "Do not edit any files listed in frontend.immutablePaths.",
+    "Single backend actor architecture must be maintained."
+  ],
+  "nonGoals": [
+    "User authentication or login is not required for the initial build.",
+    "Leaderboards or persistent user score history across sessions.",
+    "Dynamic AI-generated questions via LLM APIs (questions are pre-authored in the backend).",
+    "Advanced topics beyond basic AI fundamentals.",
+    "Admin panel for managing question content."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Futuristic circuit-board style banner with glowing neural network nodes and neon cyan accents on a dark background (quiz-hero-banner.dim_1200x300.png)",
+      "Stylized brain-chip hybrid icon with glowing neon outlines on transparent background (ai-quiz-logo.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

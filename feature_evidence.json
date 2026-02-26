@@ -1,0 +1,86 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-quiz-session-flow-on-the-frontend-a-start-screen-where-the-user-selects-difficulty-all-easy-medium-hard-and-number-of-questions-5-10-15-followed-by-a-one-question-at-a-time-quiz-view-with-answer-selection-a-next-button-and-a-progress-indicator-e-g-question-3-of-10",
+      "featureTitle": "Build a quiz session flow on the frontend: a start screen where the user selects difficulty (All / Easy / Medium / Hard) and number of questions (5, 10, 15), followed by a one-question-at-a-time quiz view with answer selection, a 'Next' button, and a progress indicator (e.g., Question 3 of 10).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/QuizQuestion.tsx",
+        "frontend/src/components/QuizStartScreen.tsx",
+        "frontend/src/hooks/useQuizSession.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-after-the-user-answers-all-questions-display-a-results-summary-screen-showing-total-score-e-g-7-10-percentage-a-pass-fail-badge-per-question-breakdown-with-the-user-s-answer-vs-the-correct-answer-and-a-retake-quiz-button-to-restart",
+      "featureTitle": "After the user answers all questions, display a results summary screen showing: total score (e.g., 7/10), percentage, a pass/fail badge, per-question breakdown with the user's answer vs. the correct answer, and a 'Retake Quiz' button to restart.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/QuizResults.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-immediately-after-the-user-selects-an-answer-for-each-question-show-inline-feedback-highlight-the-selected-option-as-correct-green-or-incorrect-red-reveal-the-correct-answer-if-the-user-was-wrong-and-show-a-brief-one-sentence-explanation-for-the-correct-answer",
+      "featureTitle": "Immediately after the user selects an answer for each question, show inline feedback: highlight the selected option as correct (green) or incorrect (red), reveal the correct answer if the user was wrong, and show a brief one-sentence explanation for the correct answer.",
+      "files": [
+        "frontend/src/components/AnswerExplanation.tsx",
+        "frontend/src/components/QuizQuestion.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-futuristic-tech-themed-visual-design-across-the-entire-app-dark-background-with-neon-accent-colors-e-g-cyan-or-green-monospace-or-modern-sans-serif-typography-subtle-grid-or-circuit-board-pattern-background-animated-question-transitions-and-card-based-layout-for-questions-and-results",
+      "featureTitle": "Apply a cohesive futuristic tech-themed visual design across the entire app: dark background with neon accent colors (e.g., cyan or green), monospace or modern sans-serif typography, subtle grid or circuit-board pattern background, animated question transitions, and card-based layout for questions and results.",
+      "files": [
+        "frontend/src/components/QuizCard.tsx",
+        "frontend/src/components/QuizQuestion.tsx",
+        "frontend/src/components/QuizStartScreen.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
